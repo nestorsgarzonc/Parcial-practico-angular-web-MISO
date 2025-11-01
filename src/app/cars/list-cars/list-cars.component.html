@@ -1,0 +1,35 @@
+<div>
+  @if (isLoading) {
+  <p>Loading cars...</p>
+  } @else if (error) {
+  <p>Error loading cars</p>
+  } @else {
+  <table class="table">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Marca</th>
+        <th scope="col">Linea</th>
+        <th scope="col">Modelo</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (car of cars!; track car.id) {
+      <tr>
+        <th scope="row">{{$index+1}}</th>
+        <td>{{car.marca}}</td>
+        <td>{{car.linea}}</td>
+        <td>{{car.modelo}}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  @if (groupedCars) {
+  <div>
+    @for (g of groupedCars; track $index) {
+    <p class="mt-0">Total {{g.marca}}: {{g.numeroAutos}}</p>
+    }
+  </div>
+  }
+  }
+</div>
